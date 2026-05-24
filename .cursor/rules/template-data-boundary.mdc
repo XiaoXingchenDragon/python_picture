@@ -1,0 +1,15 @@
+---
+description: Keep this repository as a reusable plotting template, not a raw-data processing project.
+alwaysApply: true
+---
+
+# Template Data Boundary
+
+This repository is intended to be cloneable as an empty plotting template.
+
+Agent rules:
+
+1. Do not add project-specific raw-data cleaning scripts to the template.
+2. Keep raw data, processed data and generated outputs outside Git unless the user explicitly asks for a small reusable sample.
+3. If a useful plotting or data-shaping pattern appears repeatedly, extract the generic part into `src/common/`.
+4. Keep figure scripts thin: config in, clean data in, common helpers, export bundle out.

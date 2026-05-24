@@ -3,9 +3,9 @@ from __future__ import annotations
 import re
 from typing import Mapping, Sequence
 
-import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.ticker import (
     AutoMinorLocator,
     EngFormatter,
@@ -30,7 +30,7 @@ _MATHIT_NAME_RE = re.compile(r"^[\s\w\-\.]+$", re.ASCII)
 
 
 def mathtext_italic_name_roman_unit(label: str) -> str:
-    """平文 ``I (A)`` / ``V (V)`` → mathtext（量名斜体、单位正体）。须保留 (单位)。"""
+    """Convert plain labels like "I (A)" to italic quantity + roman unit."""
     s = label.strip()
     if not s:
         return s
@@ -52,8 +52,8 @@ def _default_background_gradient() -> dict[str, str]:
 
 
 def _gradient_colors(style: dict) -> tuple[str, str]:
-    g = style.get("background_gradient", _default_background_gradient())
-    return g.get("from", "#FFFFFF"), g.get("to", "#E8F3F9")
+    gradient = style.get("background_gradient", _default_background_gradient())
+    return gradient.get("from", "#FFFFFF"), gradient.get("to", "#E8F3F9")
 
 
 def _add_diagonal_gradient_background(
@@ -63,23 +63,22 @@ def _add_diagonal_gradient_background(
     *,
     white_corner: str = "top_left",
 ) -> None:
-    """transAxes 对角渐变底。white_corner 指定白色角位置。"""
+    """Add an axes-relative diagonal gradient background."""
     c0 = np.array(mpl.colors.to_rgb(color_white_corner))
     c1 = np.array(mpl.colors.to_rgb(color_opposite_corner))
     h, w = 256, 256
     u = np.linspace(0.0, 1.0, w)
     v = np.linspace(0.0, 1.0, h)
-    Y, X = np.meshgrid(v, u, indexing="ij")
-    wc = white_corner.strip().lower()
-    if wc == "top_right":
-        t = ((1.0 - X) + (1.0 - Y)) / 2.0
-    elif wc == "bottom_left":
-        t = (X + Y) / 2.0
-    elif wc == "bottom_right":
-        t = ((1.0 - X) + Y) / 2.0
+    y_grid, x_grid = np.meshgrid(v, u, indexing="ij")
+    corner = white_corner.strip().lower()
+    if corner == "top_right":
+        t = ((1.0 - x_grid) + (1.0 - y_grid)) / 2.0
+    elif corner == "bottom_left":
+        t = (x_grid + y_grid) / 2.0
+    elif corner == "bottom_right":
+        t = ((1.0 - x_grid) + y_grid) / 2.0
     else:
-        # 默认 top_left：左上白色，向右下过渡。
-        t = (X + (1.0 - Y)) / 2.0
+        t = (x_grid + (1.0 - y_grid)) / 2.0
     t = np.clip(t, 0.0, 1.0)[:, :, np.newaxis]
     rgb = c0[None, None, :] * (1.0 - t) + c1[None, None, :] * t
     ax.imshow(
@@ -144,9 +143,7 @@ def apply_plot_style(style: dict) -> None:
             "axes.grid": True,
             "grid.alpha": style["grid_alpha"],
             "grid.linestyle": "--",
-            "grid.linewidth": float(
-                style.get("grid_linewidth", 0.6)
-            ),
+            "grid.linewidth": float(style.get("grid_linewidth", 0.6)),
             "xtick.direction": "in",
             "ytick.direction": "in",
             "xtick.major.pad": t_pad,
@@ -170,34 +167,26 @@ def apply_axis_labelpad_from_rc(
     *,
     figure_id: str | None = None,
 ) -> None:
-    """
-    有 layout 时从 configs/plotting 读 x/y labelpad；若 ``figure_id`` 为真且
-    ``configs/figures/{figure_id}.yaml`` 含 ``xlabel_labelpad``/``ylabel_labelpad``，则按图覆盖（仅该图作微调）。
-    """
+    """Apply layout label padding, with per-figure YAML overrides when present."""
     if layout:
-        s = read_yaml(f"configs/plotting/{layout}.yaml")
-        xlp = float(s.get("xlabel_labelpad", s.get("axes_labelpad", 0.0)))
-        ylp = float(s.get("ylabel_labelpad", s.get("axes_labelpad", 0.0)))
+        style = read_yaml(f"configs/plotting/{layout}.yaml")
+        xlp = float(style.get("xlabel_labelpad", style.get("axes_labelpad", 0.0)))
+        ylp = float(style.get("ylabel_labelpad", style.get("axes_labelpad", 0.0)))
     else:
         xlp = ylp = float(mpl.rcParams.get("axes.labelpad", 0.0))
     if figure_id and project_path("configs/figures", f"{figure_id}.yaml").is_file():
-        c = read_yaml(f"configs/figures/{figure_id}.yaml")
-        if "xlabel_labelpad" in c:
-            xlp = float(c["xlabel_labelpad"])
-        if "ylabel_labelpad" in c:
-            ylp = float(c["ylabel_labelpad"])
+        cfg = read_yaml(f"configs/figures/{figure_id}.yaml")
+        if "xlabel_labelpad" in cfg:
+            xlp = float(cfg["xlabel_labelpad"])
+        if "ylabel_labelpad" in cfg:
+            ylp = float(cfg["ylabel_labelpad"])
     for ax in fig.get_axes():
         ax.xaxis.labelpad = xlp
         ax.yaxis.labelpad = ylp
 
 
-def _set_minor_subdivisions(
-    ax: plt.Axes, *, x_subdiv: int, y_subdiv: int
-) -> None:
-    """
-    次刻度：在相邻主刻之间均匀插入若干段。``n`` 与 ``AutoMinorLocator(n)`` 相同。
-    ``n<2`` 表示该轴不画次刻。
-    """
+def _set_minor_subdivisions(ax: plt.Axes, *, x_subdiv: int, y_subdiv: int) -> None:
+    """Use AutoMinorLocator(n); values below 2 disable minor ticks."""
     if x_subdiv >= 2:
         ax.xaxis.set_minor_locator(AutoMinorLocator(x_subdiv))
     else:
@@ -216,42 +205,18 @@ def _apply_inward_mirrored_ticks(
     x_minor_subdivisions: int,
     y_minor_subdivisions: int,
 ) -> None:
-    _set_minor_subdivisions(
-        ax, x_subdiv=x_minor_subdivisions, y_subdiv=y_minor_subdivisions
-    )
+    _set_minor_subdivisions(ax, x_subdiv=x_minor_subdivisions, y_subdiv=y_minor_subdivisions)
     t_pad = float(style.get("tick_label_pad", 1.0))
+    ax.tick_params(axis="both", which="both", direction="in", pad=t_pad)
+    ax.tick_params(axis="x", which="both", bottom=True, top=True, labelbottom=True, labeltop=False)
     ax.tick_params(
-        axis="both",
+        axis="y",
         which="both",
-        direction="in",
-        pad=t_pad,
+        left=True,
+        right=y_mirror_to_right,
+        labelleft=True,
+        labelright=False,
     )
-    ax.tick_params(
-        axis="x",
-        which="both",
-        bottom=True,
-        top=True,
-        labelbottom=True,
-        labeltop=False,
-    )
-    if y_mirror_to_right:
-        ax.tick_params(
-            axis="y",
-            which="both",
-            left=True,
-            right=True,
-            labelleft=True,
-            labelright=False,
-        )
-    else:
-        ax.tick_params(
-            axis="y",
-            which="both",
-            left=True,
-            right=False,
-            labelleft=True,
-            labelright=False,
-        )
     ax.grid(
         True,
         which="major",
@@ -270,22 +235,13 @@ def create_figure(
     y_minor_subdivisions: int = 2,
     gradient_white_corner: str = "top_left",
 ) -> tuple[plt.Figure, plt.Axes]:
-    """
-    统一风格、渐变底、内刻度、上下 x 刻；y_mirror_both_sides 为 True 时左右对称 y 刻、仅左标字。
-    次刻度由 ``x_minor_subdivisions`` / ``y_minor_subdivisions`` 指定（各图脚本中填写，不按 layout 写死）。
-    双 y 轴：取 False，再对 ``ax.twinx()`` 调用 ``setup_log_y_right_twin_per_decade_no_minor``。
-    """
+    """Create a styled Matplotlib figure with template ticks and background."""
     apply_plot_style(style)
     fig = plt.figure(figsize=tuple(style["figsize"]))
     ax = fig.add_subplot(111)
     if bool(style.get("background_gradient_enabled", True)):
         c0, c1 = _gradient_colors(style)
-        _add_diagonal_gradient_background(
-            ax,
-            c0,
-            c1,
-            white_corner=gradient_white_corner,
-        )
+        _add_diagonal_gradient_background(ax, c0, c1, white_corner=gradient_white_corner)
     else:
         ax.set_facecolor("none")
         ax.patch.set_alpha(0.0)
@@ -297,15 +253,13 @@ def create_figure(
         x_minor_subdivisions=x_minor_subdivisions,
         y_minor_subdivisions=y_minor_subdivisions,
     )
-    xlp = float(style.get("xlabel_labelpad", style.get("axes_labelpad", 0.0)))
-    ylp = float(style.get("ylabel_labelpad", style.get("axes_labelpad", 0.0)))
-    ax.xaxis.labelpad = xlp
-    ax.yaxis.labelpad = ylp
+    ax.xaxis.labelpad = float(style.get("xlabel_labelpad", style.get("axes_labelpad", 0.0)))
+    ax.yaxis.labelpad = float(style.get("ylabel_labelpad", style.get("axes_labelpad", 0.0)))
     adj: dict[str, float] = {}
-    for k in ("left", "right", "top", "bottom"):
-        sk = f"subplot_{k}"
-        if sk in style:
-            adj[k] = float(style[sk])
+    for key in ("left", "right", "top", "bottom"):
+        style_key = f"subplot_{key}"
+        if style_key in style:
+            adj[key] = float(style[style_key])
     if adj:
         fig.subplots_adjust(**adj)
     return fig, ax
@@ -321,23 +275,18 @@ def set_log_axis_minor_within_decade(
     axis: str = "y",
     subs: np.ndarray | list[float] | None = None,
 ) -> None:
-    """log 轴：相邻 10^ᵏ 间次刻，默认每段 √10 处一条；可传 subs 为其它倍率。"""
+    """Add log-axis minor ticks inside each decade."""
     if axis == "y" and ax.get_yscale() != "log":
         return
     if axis == "x" and ax.get_xscale() != "log":
         return
     target = ax.yaxis if axis == "y" else ax.xaxis
-    s_arr: np.ndarray = (
-        np.array([np.sqrt(10.0)], dtype=float) if subs is None else np.asarray(subs, dtype=float)
-    )
-    target.set_minor_locator(LogLocator(base=10, subs=tuple(s_arr), numticks=100))
+    values = np.array([np.sqrt(10.0)], dtype=float) if subs is None else np.asarray(subs, dtype=float)
+    target.set_minor_locator(LogLocator(base=10, subs=tuple(values), numticks=100))
 
 
-def setup_log_y_right_twin_per_decade_no_minor(
-    ax: plt.Axes,
-    ax2: plt.Axes,
-) -> None:
-    """twinx 右 y：与左同 log 限、同主/次 locator、脊线在右、无 y 字。"""
+def setup_log_y_right_twin_per_decade_no_minor(ax: plt.Axes, ax2: plt.Axes) -> None:
+    """Style a right twin y-axis as unlabeled mirrored log ticks."""
     ax2.set_yscale("log", base=10)
     y0, y1 = ax.get_ylim()
     ax2.set_ylim(y0, y1)
@@ -345,8 +294,8 @@ def setup_log_y_right_twin_per_decade_no_minor(
     ax2.yaxis.set_minor_locator(ax.yaxis.get_minor_locator())
     ax2.set_facecolor("none")
     ax2.patch.set_alpha(0.0)
-    for s in "top", "left", "bottom":
-        ax2.spines[s].set_visible(False)
+    for spine in "top", "left", "bottom":
+        ax2.spines[spine].set_visible(False)
     ax2.spines["right"].set_visible(True)
     ax2.grid(False, which="both")
     ax2.tick_params(
@@ -362,28 +311,28 @@ def setup_log_y_right_twin_per_decade_no_minor(
 
 
 def ensure_ticks_and_spines_above_artists(fig: plt.Figure) -> None:
-    """导出前：网格在下，数据在中，轴/刻/字在上。"""
-    for t in fig.texts:
-        t.set_zorder(_FRAME_Z + 0.5)
+    """Keep ticks, labels and spines above data artists during export."""
+    for text in fig.texts:
+        text.set_zorder(_FRAME_Z + 0.5)
     for ax in fig.get_axes():
         for line in list(ax.get_xgridlines()) + list(ax.get_ygridlines()):
             line.set_zorder(0.2)
         for line in ax.get_lines():
             line.set_zorder(_DATA_Z)
-        for c in ax.collections:
-            c.set_zorder(_DATA_Z)
-        for p in ax.patches:
-            if getattr(p, "_stay_below_data", False):
+        for collection in ax.collections:
+            collection.set_zorder(_DATA_Z)
+        for patch in ax.patches:
+            if getattr(patch, "_stay_below_data", False):
                 continue
-            p.set_zorder(_DATA_Z)
-        for s in ax.spines.values():
-            s.set_zorder(_FRAME_Z)
+            patch.set_zorder(_DATA_Z)
+        for spine in ax.spines.values():
+            spine.set_zorder(_FRAME_Z)
         ax.xaxis.set_zorder(_FRAME_Z)
         ax.yaxis.set_zorder(_FRAME_Z)
         for line in list(ax.get_xticklines()) + list(ax.get_yticklines()):
             line.set_zorder(_FRAME_Z)
-        for t in list(ax.get_xticklabels()) + list(ax.get_yticklabels()):
-            t.set_zorder(_FRAME_Z)
+        for text in list(ax.get_xticklabels()) + list(ax.get_yticklabels()):
+            text.set_zorder(_FRAME_Z)
         for axis in (ax.xaxis, ax.yaxis):
             for tick in axis.get_major_ticks() + axis.get_minor_ticks():
                 for part in (tick.tick1line, tick.tick2line, tick.label1, tick.label2):
@@ -402,36 +351,28 @@ def apply_y_axis_engineering_magnitude(
     label_at_values: Sequence[float] | None = None,
     label_text_overrides: Mapping[float, str] | None = None,
 ) -> None:
-    """
-    工程 y/x 刻（1p、1n…）。log 时次刻无字。
-    ``label_at_values`` 非空则仅这些位置出字，其余主刻无字；None 则全主刻有字。
-    ``label_text_overrides`` 可对个别主刻值强制显示为指定字符串（如 1e-2 → “10”）。
-    """
+    """Format engineering magnitudes such as p, n, u, k on x or y ticks."""
     eng = EngFormatter(places=0, unit=unit, sep="")
 
     def _in_label_set(value: float) -> bool:
         if label_at_values is None:
             return True
-        for t in label_at_values:
-            if t <= 0 or not np.isfinite(t):
-                continue
-            if np.isclose(value, t, rtol=1e-9, atol=0):
+        for target in label_at_values:
+            if target > 0 and np.isfinite(target) and np.isclose(value, target, rtol=1e-9, atol=0):
                 return True
         return False
 
     def _fmt(value: float, _pos: int) -> str:
-        if not np.isfinite(value) or value == 0:
-            return ""
-        if not _in_label_set(value):
+        if not np.isfinite(value) or value == 0 or not _in_label_set(value):
             return ""
         if label_text_overrides is not None:
-            for k, text in label_text_overrides.items():
-                if np.isclose(value, float(k), rtol=1e-9, atol=0):
+            for key, text in label_text_overrides.items():
+                if np.isclose(value, float(key), rtol=1e-9, atol=0):
                     return text
         return eng(value)
 
-    target = ax.yaxis if axis == "y" else ax.xaxis
-    target.set_major_formatter(FuncFormatter(_fmt))
+    target_axis = ax.yaxis if axis == "y" else ax.xaxis
+    target_axis.set_major_formatter(FuncFormatter(_fmt))
     if axis == "y" and ax.get_yscale() == "log":
         ax.yaxis.set_minor_formatter(NullFormatter())
     if axis == "x" and ax.get_xscale() == "log":

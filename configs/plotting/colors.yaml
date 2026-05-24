@@ -1,9 +1,7 @@
-# -----------------------------------------------------------------------------
-# 项目颜色储存器：各子图/脚本中请通过本文件引用的 key 取色，避免在多处硬编码同义色值。
-# fig01 等默认使用：type1/蓝色 → blue；type2/黄色 → yellow
-# -----------------------------------------------------------------------------
-
 name: project_palette
+
+# Keep project colors behind semantic keys. Figure scripts should reference
+# keys instead of repeating hex values.
 blue: "#8289F0"
 yellow: "#F5D481"
 red: "#CF6D7C"

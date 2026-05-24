@@ -1,4 +1,3 @@
-# 在项目根下依次运行所有出图脚本；需已存在 .venv
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 Set-Location $root

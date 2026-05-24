@@ -1,25 +1,14 @@
-# AI Plot PPT Template
+# Python Picture Template
 
-这是一套面向论文/答辩图片制作的 Python + PowerPoint 工作流模板，目标是把“数据处理、作图脚本、统一样式、PPT 排版”分开管理。
+这是一个可以随时 clone 到本地、用于新项目绘图的空模板。仓库只保留可复用的绘图框架、样式配置、导出流程和一个端到端样例；具体论文或实验的 raw data 处理脚本不放在模板里。
 
-## 主要约定
+## 设计定位
 
-- 每张图对应一个脚本：`src/figures/fig*.py`
-- 作图样式集中放在 `configs/plotting/`
-- 单图参数集中放在 `configs/figures/`
-- 通用读写、导出、样式函数放在 `src/common/`
-- PPT 只负责排版，图片由 Python 脚本生成
-
-## 不随仓库上传的内容
-
-为避免泄露实验数据、仿真数据和论文产物，以下内容已在 `.gitignore` 中排除：
-
-- `data/`
-- `outputs/`
-- `ppt/`
-- `notebooks/`
-- `.venv/`
-- 压缩包、图片、PPT、PDF、Excel、CSV、仿真输出等生成文件
+- `src/figures/` 放每张图的绘图入口。新项目可以复制 `example_line_plot.py` 作为起点。
+- `configs/figures/` 放单图参数，例如坐标范围、标签、颜色 key、导出 ID。
+- `configs/plotting/` 放通用版式、字体、线宽、颜色和导出 DPI。
+- `src/common/` 放 agent 和人工作者都可以复用的 IO、样式、数据清理、导出工具。
+- `outputs/`、`data/`、`ppt/` 等本地数据和生成产物默认不提交。
 
 ## 快速开始
 
@@ -35,13 +24,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-运行单张图：
+运行样例图：
 
 ```bash
-python src/figures/fig1a.py
+python src/figures/example_line_plot.py
 ```
 
-重新生成全部图片：
+重新生成所有图：
 
 ```bash
 python scripts/regen_all_figures.py
@@ -53,16 +42,35 @@ Windows 也可以运行：
 .\scripts\regen_all_figures.ps1
 ```
 
+## 端到端样例
+
+模板保留 `src/figures/example_line_plot.py` 和 `configs/figures/example_line_plot.yaml`。这个样例演示了完整流程：
+
+1. 读取 figure config 和 plotting style。
+2. 生成一份小型模拟数据。
+3. 使用 `src.common.data` 清理、分组和线性拟合。
+4. 使用 `src.common.styles` 创建统一风格图。
+5. 使用 `src.common.export.export_figure_bundle` 导出 PNG、SVG、PDF、Excel 和 manifest。
+
+输出位置由 `configs/paths.yaml` 控制，默认写到 `outputs/` 下。
+
+## 给后续 agent 的约定
+
+- 不要把项目私有 raw data 清洗逻辑沉淀到模板；那类脚本应留在具体项目仓库或本地工作区。
+- 如果某个绘图技巧具有复用价值，优先放到 `src/common/`，并保持函数名清晰、参数显式。
+- 单图脚本应尽量薄：读取配置、准备数据、调用 common helper、导出。
+- 新增 figure 时，优先复制样例文件，而不是修改 common 里的全局行为。
+
 ## 目录结构
 
 ```text
-configs/     作图参数和样式配置
-docs/        工作流和图像规范文档
-prompts/     给 AI/Cursor 使用的提示词
-scripts/     批处理、PPT 更新、数据整理脚本
-src/         作图代码和通用函数
+configs/
+  figures/      单图参数
+  plotting/     通用样式和颜色
+docs/           工作流和样式说明
+prompts/        给 AI/Cursor 使用的提示词
+scripts/        批量重绘、PPT 图片更新等通用工具
+src/
+  common/       通用绘图、数据、导出工具
+  figures/      每张图的入口脚本
 ```
-
-## 数据说明
-
-本仓库只保存可复用的代码、配置和文档。运行作图前，需要在本地准备对应的数据目录和文件；具体路径由 `configs/paths.yaml` 以及各图的配置文件决定。

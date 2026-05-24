@@ -1,27 +1,30 @@
-# 工作流规则
+# Workflow
 
-## 1. 数据规则
-- `data/raw/` 中的数据只进不改
-- 清洗后的数据写入 `data/processed/`
-- 不要直接拿 `raw` 数据画最终图
+## Add A New Figure
 
-## 2. 作图规则
-- 每张图对应一个脚本：`src/figures/figXX.py`
-- 每张图必须导出：`png + svg + pdf + xlsx`
-- 每张图必须写入 manifest
+1. Copy `src/figures/example_line_plot.py` to a new file under `src/figures/`.
+2. Copy `configs/figures/example_line_plot.yaml` and change `figure_id`, labels, ranges and style keys.
+3. Keep project-specific data cleaning outside this template. If a cleaning step becomes reusable, move the small generic part into `src/common/`.
+4. Run the figure script directly, then run `python scripts/regen_all_figures.py`.
 
-## 3. 风格规则
-- 只允许使用预设模板：`full_width` / `half_width` / `multipanel`
-- PPT 中不要手工修改坐标轴、图例、数据点
-- 若图内容要修改，必须回到 Python 改脚本
+## Figure Script Shape
 
-## 4. PPT 规则
-- PPT 只做排版、标题、一句话结论、局部高亮
-- 插图统一来自 `outputs/figures/`
-- 需要交付数据时，可把对应 `xlsx` 作为附件或在页角标注数据文件名
+Each figure script should stay thin:
 
-## 5. 命名规则
-- 图脚本：`fig07.py`
-- 图片：`fig07.png`
-- 数据：`fig07.xlsx`
-- manifest 中标题也用 `fig07`
+- read YAML config and plotting style;
+- load or generate already-clean data;
+- call helpers from `src.common`;
+- set axes, locators, labels and annotations;
+- call `export_figure_bundle`.
+
+## Outputs
+
+`export_figure_bundle` writes:
+
+- `outputs/figures/png/{figure_id}.png`
+- `outputs/figures/svg/{figure_id}.svg`
+- `outputs/figures/pdf/{figure_id}.pdf`
+- `outputs/data_for_figures/{figure_id}.xlsx`
+- `outputs/manifests/figure_index.csv`
+
+These outputs are ignored by Git by default.

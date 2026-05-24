@@ -1,2 +1,0 @@
-# 绘图参数在 fig03.yaml；本文件供 export 按 figure_id 读取（如 export_transparent）。
-export_transparent: true

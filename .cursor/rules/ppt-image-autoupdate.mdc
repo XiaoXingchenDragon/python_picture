@@ -1,22 +1,14 @@
-# PPT 图片自动更新
+---
+description: Use the PPT image update utility only when a concrete project includes a PPT template.
+alwaysApply: false
+---
 
-## 对 Agent 的要求
+# PPT Image Update
 
-当用户提到“按 png 名称自动更新 PPT 图片 / 同步最新出图到模板”时：
+If a concrete project contains a PPT template and the user asks to sync latest PNG figures into it, use:
 
-1. 优先使用 `scripts/update_ppt_images.py`：
-   - 首次或映射失效：带 `--rebuild-map`
-   - 常规更新：直接运行脚本（读取既有映射）
-2. 目标 PPT 默认为：`ppt/template/20260427figures v1.pptx`
-3. PNG 来源默认为：`outputs/figures/png`
-4. 映射文件为：`ppt/template/image_name_map.json`
-5. 可用 `--list-positions` 输出每张图在 PPT 的位置（slide/x/y/w/h）。
-6. **版本规则（新增）**：
-   - 若未显式传 `--output`，脚本会查找同系列 `YYYYMMDD<name> vX.pptx` 中 `X` 最大者；
-   - 若“今天日期”与该最新版文件日期不同，则自动 `X+1`，并保存为 `今天日期+name+v(X+1)`；
-   - 若日期相同，则直接覆盖当前最新版文件。
+```bash
+python scripts/update_ppt_images.py --help
+```
 
-## 说明
-
-- 脚本会尽量按“图名匹配”更新；若 PPT 内部没有文件名信息，会使用 hash 匹配建立一次映射并长期复用。
-- 如果用户调整了 PPT 里的图片布局或替换关系，需重新执行 `--rebuild-map`。
+The base template does not include PPT files. Keep PPT artifacts in `ppt/`, which is ignored by Git.

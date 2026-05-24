@@ -1,15 +1,13 @@
-请基于这个项目模板为我生成一张新的科研图脚本，要求：
+Please create a new plotting script based on this reusable template.
 
-1. 新脚本放在 `src/figures/figXX.py`
-2. 使用 `src/common/styles.py` 中的模板机制
-3. 读取 `data/processed/` 中的数据
-4. 输出到：
-   - `outputs/figures/png/`
-   - `outputs/figures/svg/`
-   - `outputs/figures/pdf/`
-   - `outputs/data_for_figures/`
-5. 将本图信息追加到 `outputs/manifests/figure_index.csv`
-6. 不要写死绝对路径
-7. 代码应可直接运行
-8. 图中字体、线宽、边距需与模板一致
-9. 若是多子图，请优先封装成函数，避免主脚本过长
+Requirements:
+
+1. Put the new script in `src/figures/<figure_id>.py`.
+2. Put per-figure settings in `configs/figures/<figure_id>.yaml`.
+3. Use helpers from `src/common/styles.py`, `src/common/data.py` and `src/common/export.py`.
+4. Keep project-specific raw-data cleaning outside this template.
+5. Do not hard-code absolute paths.
+6. The script should run directly from the repository root.
+7. Export PNG, SVG, PDF, XLSX data and manifest through `export_figure_bundle`.
+
+Start from `src/figures/example_line_plot.py` unless the user specifies another structure.

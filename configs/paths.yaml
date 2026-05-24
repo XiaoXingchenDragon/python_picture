@@ -1,4 +1,3 @@
-data_processed: data/processed
 outputs_png: outputs/figures/png
 outputs_svg: outputs/figures/svg
 outputs_pdf: outputs/figures/pdf

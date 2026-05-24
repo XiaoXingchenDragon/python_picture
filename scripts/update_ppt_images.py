@@ -17,7 +17,7 @@ import zipfile
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-PPT_DEFAULT = PROJECT_ROOT / "ppt" / "template" / "20260427figures v1.pptx"
+PPT_DEFAULT = PROJECT_ROOT / "ppt" / "template" / "source.pptx"
 PNG_DIR_DEFAULT = PROJECT_ROOT / "outputs" / "figures" / "png"
 MAP_DEFAULT = PROJECT_ROOT / "ppt" / "template" / "image_name_map.json"
 

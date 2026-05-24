@@ -1,26 +1,8 @@
-# 出图风格规范
+# Style Guide
 
-## 字体
-- 默认：Arial
-- 轴标签比刻度略大
-- 标题尽量短，能不用标题就不用
-
-## 颜色
-- 不要超过 4 种主色
-- 同一类对象跨图尽量同色
-- 不要把“高亮”颜色拿来当常规颜色
-
-## 线条与点
-- 线宽统一
-- marker 不宜过大
-- 误差棒细于主线
-
-## 版式
-- Full-width：适合主图、单图
-- Half-width：适合双图并排
-- Multipanel：适合论文式 a/b/c/d 子图
-
-## 导出
-- PPT 优先使用 PNG 或 SVG
-- 论文 / LaTeX 优先使用 SVG / PDF
-- 每张图都输出一个 Excel 数据副本
+- Prefer semantic color keys from `configs/plotting/colors.yaml`.
+- Use `create_figure()` for consistent background, ticks, grid, spine width and rcParams.
+- Use `mathtext_italic_name_roman_unit()` for simple labels like `Voltage (V)` when journal-style italic quantities and roman units are desired.
+- Put minor tick subdivision choices in the figure config or figure script, not in global layout files.
+- Keep labels and annotations in the figure script when they describe the figure's scientific content.
+- Keep reusable rendering mechanics in `src/common/`.

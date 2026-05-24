@@ -1,20 +1,21 @@
-# Figure Specs
+# Figure Spec Notes
 
-## Fig01
-- Goal: 演示标准单张科研图样式
-- Data source: `data/processed/iv before RHCS.xlsx`
-- Plot type: line (Type1 / Type2)
-- Layout: half_width
-- Output: png + svg + pdf + xlsx
-- Key message: AI + Python 工作流可以稳定导出统一风格图
+Use `configs/figures/*.yaml` for per-figure decisions:
 
-## 以后新增图的模板
+- `figure_id`
+- `layout`
+- axis labels and axis ranges
+- major tick steps
+- minor tick subdivisions
+- color palette keys
+- per-figure export flags such as `export_transparent`
 
-### FigXX
-- Goal:
-- Data source:
-- Plot type:
-- Layout: full_width / half_width / multipanel
-- Output:
-- Notes:
-- `x_label` / `y_label`：写成「量名或符号 (单位)」如 `I (A)`、`V (V)`；改名称时须保留 `(单位)`（见 `configs/plotting/half_width.yaml`）。
+Use `configs/plotting/*.yaml` for reusable layout decisions:
+
+- figure size and DPI
+- font sizes
+- spine, tick, marker and line defaults
+- subplot margins
+- gradient background colors
+
+Avoid storing raw-data file names or one-off preprocessing details in the template. Concrete projects can add their own config keys when needed.

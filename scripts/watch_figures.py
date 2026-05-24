@@ -1,10 +1,12 @@
-"""
-轮询 configs/**/*.yaml 与 src/figures/fig*.py 的修改时间；有变化则重跑所有出图。
+"""Watch configs and figure scripts; regenerate all figures when they change.
 
-用法（在项目根）: python scripts/watch_figures.py
-结束: Ctrl+C
+Usage from the project root:
 
-仅使用标准库。数据文件在 data/ 下变更时，请手动重跑，或把轮询范围自行扩展进 _mtimes()。
+    python scripts/watch_figures.py
+
+Stop with Ctrl+C. The watcher intentionally ignores external raw data folders;
+rerun manually or extend _mtimes() in a concrete project if data files should
+trigger regeneration.
 """
 from __future__ import annotations
 
@@ -16,16 +18,16 @@ from pathlib import Path
 
 
 def _mtimes(root: Path) -> float:
-    m = 0.0
+    latest = 0.0
     cfg = root / "configs"
     if cfg.is_dir():
         for p in cfg.rglob("*.yaml"):
             if p.is_file():
-                m = max(m, p.stat().st_mtime)
-    for p in (root / "src" / "figures").glob("fig*.py"):
+                latest = max(latest, p.stat().st_mtime)
+    for p in (root / "src" / "figures").glob("*.py"):
         if p.is_file():
-            m = max(m, p.stat().st_mtime)
-    return m
+            latest = max(latest, p.stat().st_mtime)
+    return latest
 
 
 def main() -> None:
@@ -33,9 +35,7 @@ def main() -> None:
     regen = root / "scripts" / "regen_all_figures.py"
     env = {**os.environ, "PYTHONPATH": str(root)}
     last = 0.0
-    print(
-        f"Watching {root / 'configs'} and src/figures/fig*.py (poll 1.5s). Ctrl+C to stop."
-    )
+    print(f"Watching {root / 'configs'} and src/figures/*.py. Ctrl+C to stop.")
     while True:
         time.sleep(1.5)
         cur = _mtimes(root)
@@ -44,12 +44,10 @@ def main() -> None:
             continue
         if cur > last + 0.01:
             last = cur
-            print("Change detected, regenerating all figures…")
-            r = subprocess.run(
-                [sys.executable, str(regen)], cwd=root, env=env
-            )
-            if r.returncode != 0:
-                print(f"regen exited {r.returncode}", file=sys.stderr)
+            print("Change detected, regenerating all figures...")
+            result = subprocess.run([sys.executable, str(regen)], cwd=root, env=env)
+            if result.returncode != 0:
+                print(f"regen exited {result.returncode}", file=sys.stderr)
             last = _mtimes(root)
 
 
