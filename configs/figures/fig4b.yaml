@@ -1,0 +1,30 @@
+layout: special_full_width_2
+figure_id: fig4b
+title: ""
+
+data_file: data/processed/linearity_type1.xlsx
+data_sheet: Sheet1
+
+x_use_abs: false
+x_min: 0.0
+x_max: 3.8
+x_major_step: 1.0
+x_minor_subdivisions: 4
+
+y_min: -0.075
+y_max: 1.25
+y_major_step: 0.5
+y_minor_subdivisions: 5
+
+x_label: V (V)
+y_label_mathtext: "$\\mathit{R}^{2}\\,\\mathrm{(a.u)}$"
+ylabel_labelpad: -1.5
+
+gradient_white_corner: bottom_right
+line_color_key: blue
+line_width_scale: 2.0833333333
+line_alpha: 1.0
+
+ref_vlines_x: [1.25, 2.75]
+ref_vlines_color_key: black
+ref_vlines_linestyle: "-."

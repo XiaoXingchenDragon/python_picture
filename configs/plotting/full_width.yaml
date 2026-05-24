@@ -1,0 +1,30 @@
+# 规则同 half_width
+
+name: full_width
+figsize: [3.9717, 2.8459]
+dpi: 300
+font_family: Arial
+font_size_base: 6.37
+axes_labelsize: 7.08
+tick_labelsize: 6.37
+legend_fontsize: 6.37
+title_size: 9.35
+title_pad: 0
+axes_labelpad: 0
+xlabel_labelpad: 0
+ylabel_labelpad: -1.2
+tick_label_pad: 0.65
+subplot_right: 0.88
+export_png_dpi: 1800
+savefig_pad_inches: 0.0071
+line_width: 0.38
+line_alpha: 1.0
+grid_linewidth: 0.6
+axes_spine_width: 0.71
+tick_major_size: 1.7
+tick_minor_size: 0.85
+marker_size: 1.95
+grid_alpha: 0.15
+background_gradient:
+  from: "#FFFFFF"
+  to: "#E8F3F9"

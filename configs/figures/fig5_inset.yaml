@@ -1,0 +1,25 @@
+layout: transparent_inset_mid
+figure_id: fig5_inset
+title: ""
+
+data_file: data/processed/energy band/energy band.xlsx
+data_sheet: Sheet1
+
+x_scale: 1000.0
+x_min: 280.0
+x_max: 315.0
+x_major_step:
+x_minor_subdivisions: 2
+
+y_min: -2.8
+y_max: 3.2
+y_major_step:
+y_minor_subdivisions: 2
+
+x_label: ""
+y_label: ""
+
+gradient_white_corner: bottom_right
+line_color_key: black
+line_insert_file: data/processed/line insert.xlsx
+line_insert_sheet: fig5_inset

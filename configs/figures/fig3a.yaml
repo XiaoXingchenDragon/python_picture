@@ -1,0 +1,25 @@
+layout: half_width
+figure_id: fig3a
+title: ""
+
+data_file: data/processed/iv-Type 1 RHCS.xlsx
+after_sheet: after
+before_sheet: before
+
+y_use_engineering_magnitude: true
+y_engineering_unit: ""
+# 与 fig1a 对齐：1.0e-2 处仅显示「10」（不用工程制「10m」）
+y_log_label_at_values: [1.0e-12, 1.0e-9, 1.0e-6, 1.0e-3]
+
+x_label: V (V)
+y_label: I (A)
+ylabel_labelpad: -1.5
+gradient_white_corner: top_left
+line_width: 0.75
+
+x_min: 0.0
+x_max: 3.8
+x_major_step: 1.0
+
+y_log_min: 1.0e-12
+y_log_max: 1.0e-2

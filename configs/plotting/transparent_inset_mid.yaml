@@ -1,0 +1,33 @@
+# 透明 inset 中等模板：尺寸是 inset_mid 的 1.2 倍，轴/刻度/背景透明
+name: transparent_inset_mid
+figsize: [1.32288, 0.94488]
+dpi: 300
+font_family: Arial
+font_size_base: 4.5617
+axes_labelsize: 5.0765
+tick_labelsize: 4.5617
+legend_fontsize: 4.5617
+title_size: 6.695
+title_pad: 0
+axes_labelpad: 0
+xlabel_labelpad: 0
+ylabel_labelpad: 1.2
+tick_label_pad: 0.65
+subplot_right: 0.88
+export_png_dpi: 1800
+savefig_pad_inches: 0.0071
+line_width: 0.36
+line_alpha: 1.0
+grid_linewidth: 0.6
+axes_spine_width: 0.71
+tick_major_size: 1.7
+tick_minor_size: 0.85
+marker_size: 1.77
+grid_alpha: 0.0
+background_gradient_enabled: false
+axes_edgecolor: "none"
+xtick_color: "none"
+ytick_color: "none"
+xtick_labelcolor: "none"
+ytick_labelcolor: "none"
+export_transparent: true

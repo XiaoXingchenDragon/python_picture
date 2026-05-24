@@ -1,0 +1,19 @@
+# 频率直方图：data/processed/von_frequency.xlsx → frequency 表
+layout: half_width
+figure_id: fig1b
+title: ""
+
+data_file: data/processed/von_frequency.xlsx
+data_sheet: frequency
+
+x_min: -0.05
+x_max: 2.2
+x_major_step: 0.5
+
+# 纵轴为「相对频率×100」，与频率（%）一致
+y_min: 0.0
+y_max: 30.0
+y_major_step: 10.0
+# 与 fig1a 同量级：y 轴名紧贴刻度字
+ylabel_labelpad: -1.5
+gradient_white_corner: top_left

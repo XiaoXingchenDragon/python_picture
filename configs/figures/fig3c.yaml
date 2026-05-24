@@ -1,0 +1,22 @@
+layout: half_width
+figure_id: fig3c
+title: ""
+
+data_file: data/processed/Rse_frequency RHCS.xlsx
+before_sheet: before
+after_sheet: after
+
+x_min: 25.0
+x_max: 450.0
+x_major_step: 100.0
+x_minor_subdivisions: 3
+
+y_min: 0.0
+y_max: 80.0
+y_major_step: 20.0
+y_minor_subdivisions: 4
+ylabel_labelpad: -1.2
+gradient_white_corner: top_right
+
+before_color_key: purple
+after_color_key: red

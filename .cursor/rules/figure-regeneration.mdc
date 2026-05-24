@@ -1,0 +1,27 @@
+---
+description: 修改出图相关配置或代码后，必须重新执行对应/全部图脚本以更新 outputs
+alwaysApply: true
+---
+
+# 出图变更后重跑
+
+## 对 Agent 的硬性要求
+
+1. 在**本次对话中**若编辑了以下任一类内容，**必须在同一会话内**在终端执行出图，直到成功（`PYTHONPATH` 指向**项目根目录**）  
+   - `configs/figures/figNN.yaml`  
+   - `configs/plotting/*.yaml`（会作用于所有引用该 layout 的图）  
+   - `src/figures/figNN.py`  
+   - 某张图**直接读入**的 `data/raw/`、`data/processed/` 下文件（若只改了数据也应重跑**用到该数据的** `figNN.py`）
+
+2. 运行方式（在仓库根执行）  
+   - 只动某张图时：`python src/figures/figNN.py`（如 `fig01`、`fig02`）  
+   - 改了**共享** layout（如 `half_width.yaml`）但不确定影响哪些图时：运行 `python scripts/regen_all_figures.py` 或等价的「全部图」脚本。  
+   - Windows 也可用：`.\scripts\regen_all_figures.ps1`（会调用上面 Python 脚本）
+
+3. 失败时重试、读报错、修正后再跑，**不要**只改文件不跑脚本就结束任务。
+
+4. 成功标志：`outputs/figures/*/` 下对应 `figNN.*` 与 `outputs/data_for_figures/figNN.xlsx` 时间戳/内容更新。
+
+## 对用户的可选本地监视
+
+若需「存盘即重跑所有图」：在终端长期运行 `python scripts/watch_figures.py`（见脚本内说明；轮询 `configs` 与 `src/figures`，仅标准库，无额外套件）。

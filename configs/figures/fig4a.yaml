@@ -1,0 +1,27 @@
+layout: special_full_width_2
+figure_id: fig4a
+title: ""
+
+data_file: data/processed/EA_V plot.xlsx
+data_sheet: Sheet1
+
+x_scale: 1000.0
+x_min: 2.15
+x_max: 2.8
+x_major_step: 0.2
+x_minor_subdivisions: 2
+
+y_min: -29.0
+y_max: -12.5
+y_major_step: 5.0
+y_minor_subdivisions: 2
+
+x_label: 1/T (mK^-1)
+y_label: ln(I) (A)
+
+gradient_white_corner: top_left
+low_voltage_color_key: light_blue
+high_voltage_color_key: blue
+line_width_scale: 2.0
+marker_size_scale: 2.0
+selected_voltages: [1.25, 1.5, 1.75, 2.0]

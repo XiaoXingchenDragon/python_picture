@@ -1,0 +1,7 @@
+data_processed: data/processed
+outputs_png: outputs/figures/png
+outputs_svg: outputs/figures/svg
+outputs_pdf: outputs/figures/pdf
+outputs_preview: outputs/figures/preview
+outputs_data_for_figures: outputs/data_for_figures
+outputs_manifest: outputs/manifests

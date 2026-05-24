@@ -1,0 +1,41 @@
+layout: special_full_width_1
+figure_id: fig4d
+title: ""
+
+data_file: data/processed/Ea_Type1.xlsx
+type1_sheet: Type1
+avg_sheet: avg
+# 无表头行：首行即为 x,y 数据
+excel_header: null
+
+x_min: 0.0
+x_max: 3.8
+x_major_step: 1.0
+x_minor_subdivisions: 4
+
+y_min: 0.0
+y_max: 0.8
+y_major_step: 0.2
+y_minor_subdivisions: 2
+
+x_label: V (V)
+y_label: E_A (eV)
+y_label_mathtext: "$\\mathit{E}_{\\mathit{A}}\\,\\mathrm{(eV)}$"
+ylabel_labelpad: -2
+ylabel_position_data_y: 0.5
+
+gradient_white_corner: top_left
+type1_color_key: light_blue
+avg_color_key: blue
+type1_linewidth_scale: 2.0833333333
+avg_linewidth_scale: 3.0
+hide_group_at_x: 1.5
+hide_group_y_below: 0.2
+ref_vlines_x: [1.25, 2.75]
+ref_vlines_color_key: black
+ref_vlines_linestyle: "-."
+ref_vlines_extra_x: [2.32]
+ref_vlines_extra_color_key: red
+ref_vlines_extra_linestyle: "-."
+ref_vlines_extra_y_min: 0.0
+ref_vlines_extra_y_max: 0.315

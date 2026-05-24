@@ -1,0 +1,19 @@
+layout: inset_small
+figure_id: fig3b_inset
+title: ""
+
+data_file: data/processed/FWHM_Type2.xlsx
+data_sheet: Sheet1
+
+y_label: FWHM (nm)
+ylabel_labelpad: -1.4
+y_min: 19.5
+y_max: 23.75
+y_major_step: 1.0
+y_minor_subdivisions: 1
+
+x_minor_subdivisions: 0
+gradient_white_corner: top_left
+
+before_color_key: yellow
+after_color_key: red

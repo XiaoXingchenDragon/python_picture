@@ -1,0 +1,49 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+
+# Local editor state
+.vscode/
+.idea/
+
+# Research data and generated artifacts
+/data/
+/outputs/
+/ppt/
+/notebooks/
+
+# Bundled manuscripts, exports, and archives
+/20260520upload-v1/
+/20260520upload-v1.zip
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.ppt
+*.pptx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.xlsx
+*.xls
+*.csv
+*.dat
+*.out
+*.str
+*.strm
+*.log
+
+# Keep placeholders when intentionally added
+!**/.gitkeep

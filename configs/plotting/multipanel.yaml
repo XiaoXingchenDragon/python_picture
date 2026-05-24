@@ -1,0 +1,30 @@
+# 规则同 half_width
+
+name: multipanel
+figsize: [6.693, 5.02]
+dpi: 300
+font_family: Arial
+font_size_base: 16.73
+axes_labelsize: 18.59
+tick_labelsize: 16.73
+legend_fontsize: 16.73
+title_size: 24.54
+title_pad: 0
+axes_labelpad: 0
+xlabel_labelpad: 0
+ylabel_labelpad: -1.2
+tick_label_pad: 0.65
+subplot_right: 0.88
+export_png_dpi: 1800
+savefig_pad_inches: 0.0186
+line_width: 0.83
+line_alpha: 1.0
+grid_linewidth: 0.6
+axes_spine_width: 1.86
+tick_major_size: 4.46
+tick_minor_size: 2.23
+marker_size: 4.18
+grid_alpha: 0.12
+background_gradient:
+  from: "#FFFFFF"
+  to: "#E8F3F9"

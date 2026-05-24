@@ -1,0 +1,25 @@
+# 第一列 x、其余 y；x_label/y_label 须含 (单位)。IV：Type1+Type1_2 / Type2+Type2_2，实线+colors.yaml
+layout: half_width
+figure_id: fig1a
+title: ""
+
+y_use_engineering_magnitude: true
+y_engineering_unit: ""
+# 1.0e-2 处仅显示「10」（不用工程制「10m」）
+y_log_label_at_values: [1.0e-12, 1.0e-9, 1.0e-6, 1.0e-3, 1.0e-2]
+y_log_tick_label_overrides:
+  - value: 1.0e-2
+    label: "10"
+
+x_label: V (V)
+y_label: I (A)
+ylabel_labelpad: -1.5
+gradient_white_corner: top_left
+line_width: 0.75
+
+x_min: -3.0
+x_max: 3.8
+x_major_step: 1.0
+
+y_log_min: 1.0e-12
+y_log_max: 1.0e-2

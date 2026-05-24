@@ -1,0 +1,40 @@
+layout: half_width
+figure_id: fig6f
+title: ""
+
+data_file: data/processed/silvaco/recombination/2.6export1.csv
+x_column: x coordinate
+series:
+  - column: Recombination Rate
+    color_key: blue
+  - column: Trap State Recomb
+    color_key: yellow
+    linestyle: "--"
+
+x_min: 0.14
+x_max: 0.28
+
+# 8 条浅蓝带：起点每隔 0.018，带宽 0.003；主刻度在各区带中心（由脚本生成）
+x_highlight_count: 8
+x_highlight_spacing: 0.018
+x_highlight_band_width: 0.003
+x_highlight_first_start: 0.1465
+x_minor_subdivisions: 1
+
+# -0.3e21 = -3e20；主刻度自 0 起，步长 1e21
+y_min: -0.3e21
+y_max: 3.0e21
+y_major_step: 1.0e21
+y_major_ticks_from_zero: true
+y_minor_subdivisions: 2
+
+# 相对 layout（half_width）正文字号为 0.8 倍
+font_scale: 0.8
+
+# 缩小 y 轴标题与刻度数字间距（覆盖 half_width 的 ylabel_labelpad）
+ylabel_labelpad: -1.5
+
+y_label_mathtext: "$\\mathit{Recom.Rate}\\,\\mathrm{(cm^{-3}\\,s^{-1})}$"
+
+gradient_white_corner: top_right
+line_width_scale: 3.375

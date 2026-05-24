@@ -1,0 +1,27 @@
+layout: full_width
+figure_id: fig5
+title: ""
+
+data_file: data/processed/energy band/energy band.xlsx
+data_sheet: Sheet1
+
+x_scale: 1000.0
+x_min: 125.0
+x_max: 450.0
+x_major_step: 100.0
+# 刻度位置不变，标签显示为实际 x 的一半（200→100，300→150，400→200）
+x_tick_label_divisor: 2.0
+x_minor_subdivisions: 2
+
+y_min: -4.0
+y_max: 4.5
+y_major_step: 2.0
+y_minor_subdivisions: 2
+
+x_label: Thickness (nm)
+y_label: Energy (eV)
+
+gradient_white_corner: bottom_right
+line_color_key: black
+line_insert_file: data/processed/line insert.xlsx
+line_insert_sheet: fig5
